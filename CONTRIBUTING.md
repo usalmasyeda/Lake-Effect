@@ -23,6 +23,12 @@ Branch prefixes: `data/`, `web/`, `design/`, `docs/`, `story/`.
 
 ## 3. Save and share often
 
+After cloning, enable the repository's commit checks:
+
+```bash
+./scripts/setup-git-hooks.sh
+```
+
 ```bash
 git add .
 git commit -m "Add MODIS chlorophyll download script"
@@ -49,3 +55,6 @@ Before you log off, add a short entry to [docs/handoffs.md](docs/handoffs.md) **
 - Raw satellite files (`data/raw/` is ignored; they're too big for GitHub)
 - Passwords, API keys or Earthdata logins
 - Sample numbers in the story or slides
+- GitHub Copilot credit trailers or Copilot as a commit author/co-author
+
+Do not add `Co-authored-by: Copilot <...>` lines to commits. Repository credits should include only team members and tools that are explicitly part of the project's disclosures.

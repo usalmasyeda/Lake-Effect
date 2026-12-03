@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+
+message_file="$1"
+
+if grep -Eiq '(^|[^[:alnum:]_-])(Co-authored-by|Co-Authored-By):[[:space:]]*Copilot|223556219|GitHub Copilot' "$message_file"; then
+  echo "Commit rejected: Copilot attribution is not allowed in repository commit metadata." >&2
+  echo "Remove the Copilot co-author/trailer line and commit again." >&2
+  exit 1
+fi

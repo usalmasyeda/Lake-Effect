@@ -1,0 +1,31 @@
+name: Check contributor attribution
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check-commit-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Reject Copilot commit attribution
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+          else
+            range="${{ github.event.before }}..${{ github.sha }}"
+          fi
+
+          matches="$(git log "$range" --format='%an <%ae>%n%B' 2>/dev/null | grep -Ei 'Copilot|223556219' || true)"
+          if [ -n "$matches" ]; then
+            echo "Copilot attribution found in commit metadata:"
+            echo "$matches"
+            exit 1
+          fi
