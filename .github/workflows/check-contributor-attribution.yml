@@ -23,7 +23,8 @@ jobs:
             range="${{ github.event.before }}..${{ github.sha }}"
           fi
 
-          matches="$(git log "$range" --format='%an <%ae>%n%B' 2>/dev/null | grep -Ei 'Copilot|223556219' || true)"
+          metadata="$(git log "$range" --format='%an <%ae>%n%(trailers:key=Co-authored-by)')"
+          matches="$(printf '%s\n' "$metadata" | grep -Ei 'Copilot|223556219' || true)"
           if [ -n "$matches" ]; then
             echo "Copilot attribution found in commit metadata:"
             echo "$matches"
